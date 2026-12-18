@@ -1,17 +1,19 @@
 (()=>{
 const $=id=>document.getElementById(id), cats=['Hotel'];
-const fields={Hotel:[['street','Straße'],['houseNo','Hausnummer'],['zip','PLZ'],['city','Ort'],['website','Internetadresse'],['email','E-Mail-Adresse'],['phone','Telefonnummer'],['parking','Parkplatz'],['garage','Parkhaus'],['height','Einfahrtshöhe (m)'],['bathroom','Eigenes Bad'],['balcony','Balkon'],['netflix','Netflix'],['internet','Internet-Bewertung'],['restaurant','Restaurant'],['restaurantRating','Restaurant-Bewertung'],['breakfast','Frühstück']]};
+const fields={Hotel:[['street','Straße'],['houseNo','Hausnummer'],['zip','PLZ'],['city','Ort'],['website','Internetadresse'],['email','E-Mail-Adresse'],['phone','Telefonnummer'],['parking','Parkplatz'],['garage','Parkhaus'],['height','Einfahrtshöhe (m)'],['bathroom','Eigenes Bad'],['balcony','Balkon'],['netflix','Netflix'],['internet','WLAN-Bewertung'],['restaurant','Restaurant'],['restaurantRating','Restaurant-Bewertung'],['breakfast','Frühstück']]};
 const allExtra=fields.Hotel;
-const key='meineDatenbank_desktop_v1',settingsKey=key+'_settings';let records=[],dbName='Meine Datenbank',zipMode=false,zipDistances={};try{records=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(records))records=[]}catch(e){}
+const key='meineDatenbank_desktop_v1',settingsKey=key+'_settings';let records=[],dbName='MyBestHotels',zipMode=false,zipDistances={};try{records=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(records))records=[]}catch(e){}
 records=records.map(r=>r.category&&r.category!=='Hotel'?{...r,category:'Hotel',notes:[r.notes,`Bisherige Kategorie: ${r.category}`].filter(Boolean).join(' · ')}:{...r,category:'Hotel'});try{const st=JSON.parse(localStorage.getItem(settingsKey)||'{}');if(typeof st.dbName==='string'&&st.dbName.trim())dbName=st.dbName}catch(e){}
 const saveSettings=()=>localStorage.setItem(settingsKey,JSON.stringify({dbName}));
 function refreshCategoryOptions(){$('filter').innerHTML='<option>Alle Hotels</option>'; $('cats').textContent=records.length+' Hotels';$('dbTitle').textContent=dbName;$('dbNameInput').value=dbName;}
 const money=n=>Number(n||0).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const saveDB=()=>{try{localStorage.setItem(key,JSON.stringify(records));return true}catch(e){alert('Speicherfehler. Bitte Daten exportieren.');return false}};
-function tab(t){if(!['overview','add','analysis','settings','data'].includes(t))return;document.querySelectorAll('nav [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t==='overview')render();if(t==='analysis')analysis();if(t==='settings')refreshCategoryOptions();const target=$(t);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});}
+function tab(t){if(!['overview','add','analysis','settings','data'].includes(t))return;document.body.classList.remove('landing','mode-overview','mode-add','mode-settings');if(t==='overview'||t==='add'||t==='settings')document.body.classList.add('mode-'+t);document.querySelectorAll('nav [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t==='overview')render();if(t==='analysis')analysis();if(t==='settings')refreshCategoryOptions();const target=$(t);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});}
 // Event delegation keeps navigation working after UI refreshes and on touch devices.
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;e.preventDefault();tab(b.dataset.tab)});
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.open)));
+document.querySelector('[data-home]').addEventListener('click',()=>{document.body.classList.remove('mode-overview','mode-add');document.body.classList.add('landing');document.querySelectorAll('nav [data-tab]').forEach(b=>b.classList.remove('active'));$('home').scrollIntoView({behavior:'smooth',block:'start'});});
 refreshCategoryOptions();
 function reset(){['editid','name','location','price','notes',...allExtra.map(([id])=>'x_'+id)].forEach(x=>{if($(x)){if($(x).type==='checkbox')$(x).checked=false;else $(x).value=''}});$('rating').value='0';$('formtitle').textContent='Neues Hotel erfassen';$('formmsg').textContent=''}
 $('cancel').onclick=()=>{reset();$('name').focus()};

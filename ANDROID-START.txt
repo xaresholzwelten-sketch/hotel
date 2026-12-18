@@ -1,4 +1,4 @@
-MEINE DATENBANK AUF ANDROID
+MYBESTHOTELS AUF ANDROID
 ===========================
 
 Diese Version ist als installierbare Web-App (PWA) vorbereitet. Sie kann auf Android wie eine normale App zum Startbildschirm hinzugefügt werden und funktioniert nach dem ersten Laden auch offline.
@@ -7,7 +7,7 @@ WICHTIG: Für die Installation muss die App einmal über eine HTTPS-Adresse geö
 
 EINFACHER WEG MIT GITHUB PAGES
 1. Auf einem PC github.com öffnen und kostenlos anmelden.
-2. Ein neues Repository erstellen, z. B. "meine-datenbank".
+2. Ein neues Repository erstellen, z. B. "mybesthotels".
 3. Die Dateien aus diesem Ordner hochladen. Die Dateien index.html, renderer.js, manifest.webmanifest, sw.js und icon.svg müssen zusammen im veröffentlichten Ordner liegen.
 4. Im Repository Settings > Pages öffnen. Bei "Build and deployment" die Bereitstellung aus dem Branch "main" und Ordner "/ (root)" aktivieren und speichern.
 5. Nach der Veröffentlichung die angezeigte HTTPS-Adresse auf dem Android-Gerät in Chrome öffnen.
