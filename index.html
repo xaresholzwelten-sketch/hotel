@@ -321,28 +321,508 @@ section:not(#home) hr{border-top-color:rgba(105,174,230,.25)!important}
  min-width:0!important;
 }
 
+
+
+/* MyBestHotels – mobile Aufbau wie in der Designvorlage */
+#overview{
+ max-width:680px!important;
+ width:100%!important;
+ margin:18px auto 16px!important;
+ padding:20px!important;
+}
+#overview h2{margin:0 0 16px!important;font-size:21px!important}
+#overview .toolbar{
+ display:flex!important;
+ flex-direction:column!important;
+ gap:9px!important;
+ margin-bottom:10px!important;
+}
+#overview .toolbar>*{width:100%!important;flex:0 0 auto!important;min-width:0!important}
+#overview input,#overview select{min-height:44px!important;font-size:15px!important}
+#overview button{min-height:44px!important;width:100%!important}
+#overview #hotelMap{height:360px!important}
+.metrics{
+ max-width:680px!important;
+ margin:14px auto 16px!important;
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:10px!important;
+}
+.metric{min-width:0!important;min-height:82px!important;padding:14px!important}
+.metric strong{font-size:23px!important;overflow-wrap:anywhere}
+nav[aria-label="Seitennavigation"]{
+ max-width:680px!important;
+ margin:14px auto 20px!important;
+ padding:10px!important;
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:8px!important;
+ position:static!important;
+ border:1px solid rgba(0,194,255,.35)!important;
+ border-radius:17px!important;
+ background:rgba(3,12,31,.96)!important;
+}
+nav[aria-label="Seitennavigation"] button{
+ width:100%!important;min-width:0!important;
+ padding:10px 6px!important;font-size:12px!important;
+ white-space:normal!important;line-height:1.25!important;
+}
+@media(max-width:700px){
+ .wrap{padding:10px!important}
+ header{margin:4px 5px 14px!important}
+ #overview{padding:15px!important;margin:12px auto!important}
+ #overview .toolbar{flex-direction:column!important}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .metric{padding:12px!important}
+ .metric span{font-size:11px!important}
+ .metric strong{font-size:21px!important}
+ nav[aria-label="Seitennavigation"]{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  padding:8px!important;gap:7px!important
+ }
+ nav[aria-label="Seitennavigation"] button{font-size:11px!important;padding:9px 4px!important}
+}
+@media(max-width:380px){
+ nav[aria-label="Seitennavigation"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+
+
+
+/* Startseiten-Hintergrund mit dem gewünschten Hotelmotiv */
+body.landing .wrap:after{
+ content:""!important;
+ position:absolute!important;
+ z-index:-1!important;
+ right:0!important;
+ left:0!important;
+ bottom:0!important;
+ width:100%!important;
+ max-width:760px!important;
+ height:clamp(170px,34vw,245px)!important;
+ margin:0 auto!important;
+ opacity:1!important;
+ background-image:linear-gradient(to bottom,rgba(3,8,27,0) 55%,rgba(3,8,27,.16) 100%),url("hotel-hintergrund.webp")!important;
+ background-position:center center!important;
+ background-size:100% 100%!important;
+ background-repeat:no-repeat!important;
+ clip-path:none!important;
+ filter:drop-shadow(0 0 22px rgba(0,105,255,.32))!important;
+ pointer-events:none!important;
+}
+body.landing .home-panel{
+ position:relative!important;
+ z-index:1!important;
+ background:linear-gradient(145deg,rgba(5,16,42,.78),rgba(4,10,30,.66))!important;
+ border:1px solid rgba(0,194,255,.55)!important;
+ box-shadow:0 0 22px rgba(0,119,255,.18),inset 0 0 22px rgba(0,99,220,.08)!important;
+ backdrop-filter:blur(8px)!important;
+}
+@media(max-width:700px){
+ body.landing .wrap:after{
+  height:clamp(150px,48vw,220px)!important;
+  background-position:center center!important;
+  background-size:100% 100%!important;
+ }
+}
+
+
+
+/* Hotel erfassen: gleiche kompakte, einspaltige Seitenanordnung wie Hotelsuche */
+#add{
+ max-width:680px!important;
+ width:100%!important;
+ margin:18px auto 16px!important;
+ padding:20px!important;
+ box-sizing:border-box!important;
+}
+#add .formgrid{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ gap:0!important;
+}
+#add .field{
+ display:flex!important;
+ flex-direction:column!important;
+ width:100%!important;
+ min-width:0!important;
+ margin:0 0 15px!important;
+}
+#add .field>label,
+#add .field>label:first-child{
+ display:block!important;
+ margin:0 0 7px!important;
+ font-size:14px!important;
+ line-height:1.4!important;
+}
+#add input:not([type="checkbox"]):not([type="hidden"]),
+#add select,#add textarea{
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:46px!important;
+ box-sizing:border-box!important;
+ padding:12px 13px!important;
+ font-size:15px!important;
+}
+#add textarea{min-height:110px!important}
+#add .toolbar{
+ display:flex!important;
+ flex-direction:column!important;
+ width:100%!important;
+ gap:9px!important;
+}
+#add .toolbar>*{
+ width:100%!important;
+ min-width:0!important;
+ flex:0 0 auto!important;
+}
+#add .toolbar button,
+#add button#save,#add button#cancel{
+ width:100%!important;
+ min-height:45px!important;
+ margin:0 0 9px!important;
+ box-sizing:border-box!important;
+}
+#add h2{margin:0 0 15px!important;font-size:21px!important}
+#add h3{
+ margin:23px 0 13px!important;
+ padding-bottom:9px!important;
+ border-bottom:1px solid rgba(0,194,255,.28)!important;
+ font-size:18px!important;
+}
+#add .notice{
+ margin:0 0 16px!important;
+ font-size:13px!important;
+ line-height:1.5!important;
+}
+#add .circle-choice{
+ display:flex!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ min-height:52px!important;
+ gap:14px!important;
+}
+#add .circle-choice input[type="checkbox"]{
+ flex:0 0 44px!important;
+ width:44px!important;height:44px!important;
+ min-width:44px!important;min-height:44px!important;
+ aspect-ratio:1/1!important;border-radius:50%!important;
+}
+#add .circle-choice label{margin:0!important;flex:1 1 auto!important}
+#add .star-choice{min-height:48px!important}
+@media(max-width:700px){
+ #add{max-width:100%!important;margin:12px auto!important;padding:15px!important}
+ #add .formgrid{grid-template-columns:minmax(0,1fr)!important}
+ #add .toolbar{flex-direction:column!important}
+ #add button#save,#add button#cancel{width:100%!important}
+}
+
+
+
+/* Einheitlicher MyBestHotels-Nachthimmel auf allen Ansichten */
+body{
+ background:
+  radial-gradient(ellipse at 4% 12%,rgba(104,0,180,.30),transparent 38%),
+  radial-gradient(ellipse at 98% 8%,rgba(0,93,190,.30),transparent 40%),
+  radial-gradient(ellipse at 80% 92%,rgba(0,64,160,.28),transparent 38%),
+  linear-gradient(155deg,#080b22 0%,#030b20 52%,#06142e 100%)!important;
+ background-attachment:fixed!important;
+ min-height:100vh!important;
+}
+body:not(.landing) .wrap:after{
+ content:""!important;
+ position:fixed!important;
+ z-index:0!important;
+ right:0!important;left:0!important;bottom:0!important;
+ width:100%!important;max-width:760px!important;
+ height:clamp(150px,28vw,220px)!important;
+ margin:0 auto!important;
+ background-image:linear-gradient(to bottom,rgba(3,8,27,.02) 0%,rgba(3,8,27,.18) 100%),url("hotel-hintergrund.webp")!important;
+ background-position:center center!important;
+ background-size:100% 100%!important;background-repeat:no-repeat!important;
+ opacity:.72!important;
+ pointer-events:none!important;
+}
+body:not(.landing) .wrap>*{position:relative;z-index:1}
+body:not(.landing) .wrap:after{pointer-events:none!important}
+body:not(.landing) section:not(#home),
+body:not(.landing) .metric,
+body:not(.landing) nav[aria-label="Seitennavigation"]{
+ background:linear-gradient(145deg,rgba(7,22,49,.96),rgba(5,14,34,.94))!important;
+}
+.metrics{
+ margin:26px auto 16px!important;
+}
+nav[aria-label="Seitennavigation"]{
+ margin:16px auto 28px!important;
+ position:static!important;
+}
+@media(max-width:700px){
+ body:not(.landing) .wrap:after{height:170px!important;background-size:auto 100%!important}
+ .metrics{margin-top:22px!important}
+ nav[aria-label="Seitennavigation"]{margin-bottom:24px!important}
+}
+
+
+
+/* Navigation immer deckend und kontrastreich – kein Hintergrundmotiv scheint durch */
+nav[aria-label="Seitennavigation"]{
+ background:#06152f!important;
+ background-image:linear-gradient(145deg,#10294d 0%,#071a36 100%)!important;
+ border:1px solid rgba(43,190,255,.55)!important;
+ box-shadow:0 8px 26px rgba(0,0,0,.42),0 0 18px rgba(0,110,220,.16)!important;
+ opacity:1!important;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+}
+nav[aria-label="Seitennavigation"] button{
+ background:linear-gradient(145deg,#10294d 0%,#081a35 100%)!important;
+ border:1px solid rgba(68,151,210,.48)!important;
+ opacity:1!important;
+}
+nav[aria-label="Seitennavigation"] button.active,
+nav[aria-label="Seitennavigation"] button[aria-current="page"]{
+ background:linear-gradient(145deg,#15508a 0%,#0b3260 100%)!important;
+ border-color:#16c7ff!important;
+ box-shadow:0 0 16px rgba(0,190,255,.28)!important;
+}
+
+
+
+/* Kopfbereich vereinfachen: nur noch der App-Name */
+header .sub,#dbSubtitle,header .pill{display:none!important}
+header{justify-content:center!important;text-align:center!important}
+header>div{width:100%!important;text-align:center!important}
+
+
+
+/* Versionshinweis dezent links unten am Rand platzieren */
+main.wrap>p.muted[style*="text-align:center"]{
+ text-align:left!important;
+ margin:18px 0 4px!important;
+ padding:0 4px!important;
+ font-size:12px!important;
+ color:rgba(171,190,218,.58)!important;
+ width:100%!important;
+ box-sizing:border-box!important;
+}
+
+
+
+/* Versionshinweis auf wirklich jeder Ansicht dauerhaft links unten anzeigen */
+main.wrap>p.muted[style*="text-align:center"]{
+ position:fixed!important;
+ left:max(10px,env(safe-area-inset-left))!important;
+ bottom:max(6px,env(safe-area-inset-bottom))!important;
+ z-index:1000!important;
+ width:auto!important;
+ max-width:calc(100vw - 20px)!important;
+ margin:0!important;
+ padding:3px 6px!important;
+ text-align:left!important;
+ font-size:11px!important;
+ line-height:1.35!important;
+ color:rgba(185,204,230,.72)!important;
+ background:rgba(3,10,27,.82)!important;
+ border-radius:5px!important;
+ box-sizing:border-box!important;
+ pointer-events:none!important;
+}
+main.wrap{padding-bottom:34px!important}
+
+
+
+/* Große Bereichs-Kennung am oberen Rand der jeweiligen Seite */
+.section-location-banner{
+ width:100%!important;
+ min-height:132px!important;
+ box-sizing:border-box!important;
+ display:flex!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ justify-content:flex-start!important;
+ gap:28px!important;
+ margin:0 0 24px!important;
+ padding:20px 30px!important;
+ border:2px solid #08c8ff!important;
+ border-radius:38px!important;
+ background:linear-gradient(110deg,rgba(5,24,55,.98),rgba(3,13,35,.98))!important;
+ box-shadow:0 0 12px rgba(0,195,255,.55),inset 0 0 22px rgba(0,110,220,.12)!important;
+ color:#f4f9ff!important;
+}
+.section-location-banner .home-icon{
+ width:92px!important;height:92px!important;flex:0 0 92px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ border:1px solid #168bdf!important;border-radius:28px!important;
+ background:linear-gradient(145deg,#123b70,#071a39)!important;
+ color:#e7f7ff!important;font-size:48px!important;
+ box-shadow:0 0 16px rgba(0,145,255,.22)!important;
+}
+.section-location-banner strong{
+ color:#f4f9ff!important;font-size:clamp(25px,5vw,42px)!important;
+ line-height:1.15!important;font-weight:800!important;
+}
+@media(max-width:700px){
+ .section-location-banner{
+  min-height:106px!important;gap:18px!important;
+  padding:15px 18px!important;border-radius:28px!important;margin-bottom:18px!important;
+ }
+ .section-location-banner .home-icon{
+  width:70px!important;height:70px!important;flex-basis:70px!important;
+  border-radius:22px!important;font-size:38px!important;
+ }
+ .section-location-banner strong{font-size:clamp(24px,6vw,32px)!important}
+}
+
+
+
+/* Navigation auf allen Ansichten klar sichtbar und vollständig deckend */
+main.wrap nav[aria-label="Seitennavigation"]{
+ display:grid!important;
+ position:relative!important;
+ isolation:isolate!important;
+ z-index:20!important;
+ width:100%!important;
+ box-sizing:border-box!important;
+ padding:14px!important;
+ gap:10px!important;
+ border:1px solid rgba(28,190,255,.62)!important;
+ border-radius:24px!important;
+ background:#06152f!important;
+ background-image:linear-gradient(145deg,#10294d 0%,#071a36 100%)!important;
+ box-shadow:0 8px 28px rgba(0,0,0,.48),0 0 18px rgba(0,145,255,.22)!important;
+ opacity:1!important;
+ filter:none!important;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+}
+main.wrap nav[aria-label="Seitennavigation"] button{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ min-height:58px!important;
+ box-sizing:border-box!important;
+ padding:12px 10px!important;
+ color:#f0f7ff!important;
+ background:#10294d!important;
+ background-image:linear-gradient(145deg,#173b68 0%,#0b2142 100%)!important;
+ border:1px solid rgba(93,169,226,.58)!important;
+ border-radius:15px!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 3px 9px rgba(0,0,0,.25)!important;
+ text-shadow:none!important;
+ opacity:1!important;
+ filter:none!important;
+}
+main.wrap nav[aria-label="Seitennavigation"] button.active,
+main.wrap nav[aria-label="Seitennavigation"] button[aria-current="page"]{
+ color:#ffffff!important;
+ background:#15508a!important;
+ background-image:linear-gradient(145deg,#1765a6 0%,#104477 100%)!important;
+ border:1px solid #12caff!important;
+ box-shadow:0 0 16px rgba(0,190,255,.34),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+@media(max-width:700px){
+ main.wrap nav[aria-label="Seitennavigation"]{padding:10px!important;gap:8px!important}
+ main.wrap nav[aria-label="Seitennavigation"] button{min-height:50px!important;padding:9px 5px!important}
+}
+
+
+/* Import/Export als eigenständige Ansicht */
+body.mode-data #home,
+body.mode-data #overview,
+body.mode-data #add,
+body.mode-data #analysis,
+body.mode-data #settings{display:none!important}
+body.mode-data #data{display:block!important}
+
+
+/* Auswertung als eigenständige Ansicht */
+body.mode-analysis #home,
+body.mode-analysis #overview,
+body.mode-analysis #add,
+body.mode-analysis #settings,
+body.mode-analysis #data{display:none!important}
+body.mode-analysis #analysis{display:block!important}
+
+
+/* Startbildschirm: untere Seitennavigation ausblenden; die großen Startkacheln bleiben */
+body.landing main.wrap nav[aria-label="Seitennavigation"]{
+ display:none!important;
+}
+
+
+/* Die unteren drei Startkacheln etwas tiefer und dezenter darstellen */
+body.landing .home-actions .home-card:nth-child(n+3){
+ margin-top:12px!important;
+ background:linear-gradient(145deg,#06142d 0%,#041027 100%)!important;
+ border-color:rgba(0,157,218,.82)!important;
+ box-shadow:0 0 10px rgba(0,132,205,.30),inset 0 0 16px rgba(0,76,145,.12)!important;
+}
+body.landing .home-actions .home-card:nth-child(n+3) .home-icon{
+ background:linear-gradient(145deg,#092958 0%,#06142d 75%)!important;
+ border-color:rgba(20,126,207,.85)!important;
+ box-shadow:0 0 10px rgba(0,112,205,.32),inset 0 0 14px rgba(0,110,210,.18)!important;
+}
+
+
+
+
+/* V50: Animationen liegen exakt auf derselben Fläche wie das Hintergrundbild */
+body.landing .wrap { position:relative!important; }
+#hotel-scene-effects {
+  position:absolute; z-index:0; pointer-events:none;
+  left:0; right:0; bottom:0; margin:0 auto;
+  width:100%; max-width:760px;
+  height:clamp(170px,34vw,245px);
+  overflow:hidden;
+}
+#hotel-scene-effects .palm {
+  position:absolute; overflow:visible;
+  transform-origin:50% 100%;
+  animation:palm-sway 5.2s ease-in-out infinite alternate;
+}
+#hotel-scene-effects .palm.palm-right { animation-duration:6.1s; animation-delay:-2.3s; }
+#hotel-scene-effects svg { display:block; width:100%; height:100%; overflow:visible; }
+@keyframes palm-sway {
+  from { transform:rotate(-3deg); }
+  to { transform:rotate(3deg); }
+}
+/* Nur ein kurzer Lichtreflex über dem vorhandenen T – kein neues Schriftzeichen. */
+#hotel-scene-effects .hotel-t-glow {
+  position:absolute; left:80.3%; top:34.5%; width:2.6%; height:12%;
+  border-radius:3px;
+  background:rgba(160,220,255,.16);
+  box-shadow:0 0 0 rgba(110,205,255,0);
+  opacity:0;
+  animation:hotel-t-flash 10s infinite;
+}
+@keyframes hotel-t-flash {
+  0%,88%,92%,100% { opacity:0; }
+  88.4%,89.1%,90.2% { opacity:.9; box-shadow:0 0 8px 3px rgba(110,205,255,.65); }
+  88.8%,89.7% { opacity:.2; box-shadow:0 0 2px 1px rgba(110,205,255,.25); }
+}
+@media(max-width:700px) {
+  #hotel-scene-effects { height:clamp(150px,48vw,220px); }
+}
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
 </head>
 <body class="landing"><main class="wrap">
-<header><div><h1 id="dbTitle">MyBestHotels</h1><div class="sub" id="dbSubtitle">Deine persönliche Datensammlung</div></div><span class="pill">● Offline-fähige App</span></header>
+<header><div><h1 id="dbTitle">MyBestHotels</h1></div></header>
 <section id="home" class="home-panel">
  <h2>Was möchtest du machen?</h2>
  <p class="notice">Wähle einen Bereich aus, um direkt loszulegen.</p>
  <div class="home-actions">
   <button type="button" class="home-card" data-open="overview"><span class="home-icon">⌕</span><strong>Hotelsuche</strong><small>Gespeicherte Hotels durchsuchen, filtern und bearbeiten.</small></button>
   <button type="button" class="home-card" data-open="add"><span class="home-icon">＋</span><strong>Hotel erfassen</strong><small>Ein neues Hotel mit Adresse, Preis und Ausstattung eintragen.</small></button>
+  <button type="button" class="home-card" data-open="analysis"><span class="home-icon">▥</span><strong>Auswertung</strong><small>Statistiken und Übersichten zu deinen Hotels ansehen.</small></button>
   <button type="button" class="home-card" data-open="settings"><span class="home-icon">⚙</span><strong>Einstellungen</strong><small>App und Daten verwalten.</small></button>
+  <button type="button" class="home-card" data-open="data"><span class="home-icon">⇅</span><strong>Import / Export</strong><small>Hotel-Daten importieren, exportieren und sichern.</small></button>
  </div>
 </section>
-<div class="metrics">
- <div class="metric"><span>Einträge gesamt</span><strong id="count">0</strong></div>
- <div class="metric"><span>Kategorien belegt</span><strong id="cats">0/4</strong></div>
- <div class="metric"><span>Ø Bewertung</span><strong id="avg">–</strong></div>
- <div class="metric"><span>Preissumme</span><strong id="sum">0 €</strong></div>
-</div>
-<nav aria-label="Seitennavigation"><button type="button" data-home>⌂ Startseite</button><button type="button" data-tab="overview">Hotelsuche</button><button type="button" data-tab="add">Hotel erfassen</button><button type="button" data-tab="analysis">Auswertung</button><button type="button" data-tab="settings">⚙ Einstellungen</button><button type="button" data-tab="data">Import / Export</button></nav>
-<section id="overview" style="margin-top:24px"><h2>Gespeicherte Datensätze</h2>
+<section id="overview" style="margin-top:24px">
+ <div class="section-location-banner"><span class="home-icon">⌕</span><strong>Hotelsuche</strong></div><h2>Gespeicherte Datensätze</h2>
  <div class="toolbar"><input id="search" placeholder="Suchen nach Name, Ort oder Notiz …"><select id="filter"><option>Alle Kategorien</option></select><select id="sort"><option value="name">Name A–Z</option><option value="price">Preis aufsteigend</option><option value="rating">Bewertung absteigend</option><option value="category">Kategorie</option><option value="date">Neueste zuerst</option></select></div>
  <div class="toolbar" style="margin-top:10px"><input id="zipSearch" inputmode="numeric" maxlength="5" placeholder="PLZ eingeben – nächstgelegenes Hotel finden"><button type="button" id="zipFind">Hotels nach PLZ suchen</button><button type="button" id="zipClear">PLZ-Suche zurücksetzen</button></div><p class="muted" id="zipStatus" aria-live="polite">PLZ-Suche: Es werden die Entfernungen anhand der Postleitzahl-Ortsmittelpunkte berechnet (Internetverbindung erforderlich).</p>
  <div class="toolbar" style="margin-top:10px"><button type="button" id="mapToggle">🗺 Hotelstandorte auf Karte anzeigen</button></div>
@@ -350,15 +830,15 @@ section:not(#home) hr{border-top-color:rgba(105,174,230,.25)!important}
  <div id="hotelMap" style="display:none;width:100%;height:520px;border:1px solid #d8dee8;border-radius:14px;overflow:hidden;background:#e8edf2"></div>
  <div id="records"></div>
 </section>
+
 <section id="add" class="panel" style="margin-top:24px">
+ <div class="section-location-banner"><span class="home-icon">＋</span><strong>Hotel erfassen</strong></div>
  <h2 id="formtitle" style="margin-top:0">Neues Hotel erfassen</h2><input id="editid" type="hidden"><input id="location" type="hidden"><input id="rating" type="hidden" value="0">
  <div class="notice">Ein Datensatz entspricht einem Hotel. Alle Angaben werden gemeinsam auf dieser Seite gespeichert.</div>
  <h3>Hotel und Adresse</h3>
  <div class="field">
   <label>Hotelname suchen oder Adresse einfügen</label>
   <div class="toolbar"><input id="hotelLookup" placeholder="Hotelname oder vollständige Adresse eingeben …"><button type="button" id="hotelLookupBtn">Adresse suchen</button></div>
-  <div class="toolbar" style="margin-top:8px"><button type="button" id="googleHotelSearchBtn">Google-KI-Suche öffnen</button></div>
-  <p class="muted">Gib einen Hotelnamen ein – möglichst mit Ort – oder füge eine vollständige Adresse ein. „Adresse suchen“ nutzt OpenStreetMap. „Google-KI-Suche öffnen“ startet zusätzlich eine Google-Suche nach Telefonnummer, E-Mail-Adresse und offizieller Webseite. Google-Ergebnisse müssen anschließend geprüft und manuell übernommen werden.</p>
   <div id="hotelLookupStatus" class="muted" aria-live="polite"></div>
   <div id="hotelLookupResults" class="lookup-results"></div>
  </div>
@@ -405,6 +885,7 @@ section:not(#home) hr{border-top-color:rgba(105,174,230,.25)!important}
  <p class="notice">Hotel ist die übergeordnete Einheit. Parkplatz, Restaurant und Balkon werden als eigene Bereiche innerhalb jedes Hotels erfasst.</p>
 </section>
 <section id="data" class="panel" style="margin-top:28px">
+ <div class="section-location-banner"><span class="home-icon">⇅</span><strong>Import / Export</strong></div>
  <h3 style="margin-top:0">Daten verwalten und sichern</h3><p class="notice">CSV-Dateien lassen sich mit Excel öffnen. Der CSV-Import ergänzt vorhandene Datensätze.</p>
  <p><button class="primary" id="export">↓ CSV für Excel exportieren</button></p>
  <div class="field"><label>CSV-Datei importieren</label><input id="importfile" type="file" accept=".csv,text/csv"></div><p id="importmsg" class="muted"></p>
@@ -413,6 +894,58 @@ section:not(#home) hr{border-top-color:rgba(105,174,230,.25)!important}
  <p><button id="clear" class="danger">Alle Datensätze löschen</button></p>
  <p class="notice">Die Datenbank wird lokal auf diesem Gerät gespeichert. Für einen Gerätewechsel bitte eine JSON-Sicherung erstellen.</p>
 </section>
-<p class="muted" style="text-align:center;margin-top:25px">MyBestHotels · Version 1.8 · Hotelsuche und Preisangabe</p>
+<div class="metrics">
+ <div class="metric"><span>Einträge gesamt</span><strong id="count">0</strong></div>
+ <div class="metric"><span>Kategorien belegt</span><strong id="cats">0/4</strong></div>
+ <div class="metric"><span>Ø Bewertung</span><strong id="avg">–</strong></div>
+ <div class="metric"><span>Preissumme</span><strong id="sum">0 €</strong></div>
+</div>
+
+<nav aria-label="Seitennavigation"><button type="button" data-home>⌂ Startseite</button><button type="button" data-tab="overview">Hotelsuche</button><button type="button" data-tab="add">Hotel erfassen</button><button type="button" data-tab="analysis">Auswertung</button><button type="button" data-tab="settings">⚙ Einstellungen</button><button type="button" data-tab="data">Import / Export</button></nav>
+<p class="muted" style="text-align:center;margin-top:25px">MyBestHotels · Version 1.0</p>
 </main>
-<script src="renderer.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script></body></html>
+<script src="renderer.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
+
+
+
+<script>
+(function(){
+  function addHotelSceneEffects(){
+    const wrap=document.querySelector('body.landing .wrap');
+    if(!wrap || document.getElementById('hotel-scene-effects')) return;
+    const layer=document.createElement('div');
+    layer.id='hotel-scene-effects';
+    layer.setAttribute('aria-hidden','true');
+
+    // Die Palmenpositionen beziehen sich auf das Originalmotiv (684 x 210 px).
+    // Die SVGs zeichnen nur die dunklen Wedel nach; der Stamm bleibt ruhig.
+    function addPalm(cls,left,top,width,height){
+      const palm=document.createElement('div');
+      palm.className='palm '+cls;
+      palm.style.left=left; palm.style.top=top;
+      palm.style.width=width; palm.style.height=height;
+      palm.innerHTML='<svg viewBox="0 0 100 80" preserveAspectRatio="none">' +
+        '<g fill="#071126" stroke="#071126" stroke-width="2.2" stroke-linecap="round">' +
+        '<path d="M50 76 Q48 48 50 30" fill="none" stroke-width="4"/>' +
+        '<path d="M50 31 Q18 2 2 12 Q26 10 48 38 Q20 20 9 30 Q31 27 49 43 Q28 39 19 51 Q40 43 51 48"/>' +
+        '<path d="M50 31 Q78 1 98 9 Q74 11 53 38 Q81 19 94 27 Q70 28 54 43 Q78 38 86 49 Q64 43 51 48"/>' +
+        '<path d="M50 30 Q39 2 29 1 Q42 17 49 38 Q52 14 64 3 Q58 24 53 39"/>' +
+        '</g></svg>';
+      layer.appendChild(palm);
+    }
+    // Linke Palme und rechte Palme, auf die vorhandenen Silhouetten abgestimmt.
+    addPalm('palm-left','58.2%','57%','8.5%','30%');
+    addPalm('palm-right','92.8%','59%','7%','27%');
+
+    const glow=document.createElement('i');
+    glow.className='hotel-t-glow';
+    layer.appendChild(glow);
+    wrap.appendChild(layer);
+  }
+  if(document.readyState==='loading')
+    document.addEventListener('DOMContentLoaded',addHotelSceneEffects,{once:true});
+  else addHotelSceneEffects();
+})();
+</script>
+
+</body></html>

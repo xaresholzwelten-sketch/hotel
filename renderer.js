@@ -9,11 +9,11 @@ function refreshCategoryOptions(){$('filter').innerHTML='<option>Alle Hotels</op
 const money=n=>Number(n||0).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const saveDB=()=>{try{localStorage.setItem(key,JSON.stringify(records));return true}catch(e){alert('Speicherfehler. Bitte Daten exportieren.');return false}};
-function tab(t){if(!['overview','add','analysis','settings','data'].includes(t))return;document.body.classList.remove('landing','mode-overview','mode-add','mode-settings');if(t==='overview'||t==='add'||t==='settings')document.body.classList.add('mode-'+t);document.querySelectorAll('nav [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t==='overview')render();if(t==='analysis')analysis();if(t==='settings')refreshCategoryOptions();const target=$(t);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});}
+function tab(t){if(!['overview','add','analysis','settings','data'].includes(t))return;document.body.classList.remove('landing','mode-overview','mode-add','mode-analysis','mode-settings','mode-data');if(t==='overview'||t==='add'||t==='analysis'||t==='settings'||t==='data')document.body.classList.add('mode-'+t);document.querySelectorAll('nav [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t==='overview')render();if(t==='analysis')analysis();if(t==='settings')refreshCategoryOptions();const target=$(t);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});}
 // Event delegation keeps navigation working after UI refreshes and on touch devices.
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;e.preventDefault();tab(b.dataset.tab)});
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.open)));
-document.querySelector('[data-home]').addEventListener('click',()=>{document.body.classList.remove('mode-overview','mode-add');document.body.classList.add('landing');document.querySelectorAll('nav [data-tab]').forEach(b=>b.classList.remove('active'));$('home').scrollIntoView({behavior:'smooth',block:'start'});});
+document.querySelector('[data-home]').addEventListener('click',()=>{document.body.classList.remove('mode-overview','mode-add','mode-analysis','mode-settings','mode-data');document.body.classList.add('landing');document.querySelectorAll('nav [data-tab]').forEach(b=>b.classList.remove('active'));$('home').scrollIntoView({behavior:'smooth',block:'start'});});
 refreshCategoryOptions();
 function reset(){['editid','name','location','price','notes',...allExtra.map(([id])=>'x_'+id)].forEach(x=>{if($(x)){if($(x).type==='checkbox')$(x).checked=false;else $(x).value=''}});$('rating').value='0';$('formtitle').textContent='Neues Hotel erfassen';$('formmsg').textContent=''}
 $('cancel').onclick=()=>{reset();$('name').focus()};
@@ -292,5 +292,34 @@ $('googleHotelSearchBtn').onclick=()=>{
 $('hotelLookup').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('hotelLookupBtn').click()}});
 
 function refreshStars(){[['internetStars','x_internet'],['restaurantStars','x_restaurantRating']].forEach(([boxId,inputId])=>{const box=$(boxId),input=$(inputId);if(!box||!input)return;const value=Number(input.value||0);box.innerHTML='';for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.textContent='★';b.className=i<=value?'selected':'';b.setAttribute('aria-label',i+' von 5 Sternen');b.onclick=()=>{input.value=String(i);refreshStars()};box.appendChild(b)}})}
+
 refreshStars();
+
+/* Einzelne Hotelfenster wechseln in zufälligen Abständen ihr Licht.
+   Pro Schritt wird genau ein Fenster umgeschaltet. */
+(function setupHotelWindowLights(){
+ const wrap=document.querySelector('.wrap');
+ if(!wrap || document.getElementById('hotel-window-lights')) return;
+ const layer=document.createElement('div');
+ layer.id='hotel-window-lights';
+ const positions=[
+  [67.2,57],[70.0,57],[72.8,57],[80.0,57],[85.2,57],[90.8,57],
+  [67.2,72],[70.0,72],[72.8,72],[80.0,72],[85.2,72],[90.8,72],
+  [67.2,86],[70.0,86],[72.8,86],[80.0,86],[85.2,86],[90.8,86]
+ ];
+ const windows=positions.map(([x,y])=>{
+  const el=document.createElement('i');
+  el.className='window-dark';
+  el.style.left=x+'%';el.style.top=y+'%';
+  layer.appendChild(el);return el;
+ });
+ wrap.appendChild(layer);
+ /* Startbeeld: ongeveer twee derde van de ramen is verlicht. */
+ windows.forEach((el)=>{if(Math.random()<.34)el.classList.add('is-dark')});
+ const changeOne=()=>{
+  const index=Math.floor(Math.random()*windows.length);
+  windows[index].classList.toggle('is-dark');
+ };
+ window.setInterval(changeOne,30000);
+})();
 })();
