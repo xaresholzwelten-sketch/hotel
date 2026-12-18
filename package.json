@@ -1,0 +1,33 @@
+{
+  "name": "meine-datenbank",
+  "version": "1.0.0",
+  "description": "Persoenliche Datenbank fuer Hotels, Parkplaetze, Restaurants und Balkone",
+  "main": "main.js",
+  "author": "Meine Datenbank",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "de.meinedatenbank.desktop",
+    "productName": "Meine Datenbank",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "app/**/*", "package.json"],
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "app/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
