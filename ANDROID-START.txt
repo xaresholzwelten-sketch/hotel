@@ -1,0 +1,21 @@
+MEINE DATENBANK AUF ANDROID
+===========================
+
+Diese Version ist als installierbare Web-App (PWA) vorbereitet. Sie kann auf Android wie eine normale App zum Startbildschirm hinzugefügt werden und funktioniert nach dem ersten Laden auch offline.
+
+WICHTIG: Für die Installation muss die App einmal über eine HTTPS-Adresse geöffnet werden (nicht direkt aus einer ZIP-Datei oder als file://-Datei).
+
+EINFACHER WEG MIT GITHUB PAGES
+1. Auf einem PC github.com öffnen und kostenlos anmelden.
+2. Ein neues Repository erstellen, z. B. "meine-datenbank".
+3. Die Dateien aus diesem Ordner hochladen. Die Dateien index.html, renderer.js, manifest.webmanifest, sw.js und icon.svg müssen zusammen im veröffentlichten Ordner liegen.
+4. Im Repository Settings > Pages öffnen. Bei "Build and deployment" die Bereitstellung aus dem Branch "main" und Ordner "/ (root)" aktivieren und speichern.
+5. Nach der Veröffentlichung die angezeigte HTTPS-Adresse auf dem Android-Gerät in Chrome öffnen.
+6. In Chrome oben rechts auf ⋮ tippen und "App installieren" oder "Zum Startbildschirm hinzufügen" wählen. Die Bezeichnung kann je nach Android-/Chrome-Version leicht abweichen.
+7. Das neue App-Symbol antippen.
+
+DATEN
+Die Daten werden lokal im Speicher des Browsers/der installierten App auf diesem Gerät abgelegt. Browserdaten nicht löschen, wenn die Daten erhalten bleiben sollen. Regelmäßig unter "Import / Export" eine JSON-Sicherung erstellen. Für die Übertragung zwischen Windows und Android die JSON-Sicherung auf dem einen Gerät exportieren und auf dem anderen wiederherstellen.
+
+HINWEIS ZUM WINDOWS-PROJEKT
+Die Android-PWA und die Windows-Electron-App verwenden getrennte lokale Speicher. Zum Übertragen bitte die JSON-Sicherungsfunktion verwenden.
