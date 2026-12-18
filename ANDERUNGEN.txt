@@ -1,3 +1,0 @@
-Neue Datenstruktur: Ein Datensatz entspricht einem Hotel. Die Erfassungsseite enthält Hotel-, Parkplatz-, Restaurant- und Balkonfelder in einem einzigen Formular. Die Bereiche sind keine getrennten Datensatz-Kategorien mehr.
-
-Bestehende Einträge werden beim Laden als Hotel-Datensätze angezeigt. Ihre bisherigen Zusatzwerte bleiben erhalten; die frühere Kategorie wird zur Orientierung in den Notizen ergänzt. Vor einer Aktualisierung empfiehlt sich trotzdem ein JSON-Backup.
