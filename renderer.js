@@ -19,10 +19,10 @@ function reset(){['editid','name','location','price','notes',...allExtra.map(([i
 $('cancel').onclick=()=>{reset();$('name').focus()};
 function edit(r){reset();$('editid').value=r.id;$('name').value=r.name;$('location').value=r.location||'';$('price').value=r.price??'';$('rating').value=String(r.rating??0);$('notes').value=r.notes||'';allExtra.forEach(([id])=>{if($('x_'+id)){if($('x_'+id).type==='checkbox')$('x_'+id).checked=!!r.extra?.[id];else $('x_'+id).value=r.extra?.[id]??''}});refreshStars();$('formtitle').textContent='Hotel bearbeiten';tab('add')}
 $('save').onclick=()=>{const name=$('name').value.trim();if(!name){$('formmsg').textContent='Bitte einen Namen eingeben.';return}const cat='Hotel',old=records.find(r=>r.id===$('editid').value),extra={};allExtra.forEach(([id])=>{const el=$('x_'+id);extra[id]=el?(el.type==='checkbox'?el.checked:el.value.trim()):''});const r={id:old?.id||Date.now()+'_'+Math.random(),category:cat,name,location:[$('x_zip').value.trim(),$('x_city').value.trim()].filter(Boolean).join(' '),price:$('price').value===''?'':Number($('price').value),rating:Number($('rating').value),notes:$('notes').value.trim(),extra,created:old?.created||new Date().toISOString(),updated:new Date().toISOString()};if(old)records=records.map(x=>x.id===old.id?r:x);else records.push(r);if(saveDB()){reset();render();$('formmsg').textContent='Datensatz gespeichert.'}};
-function render(){const q=$('search').value.toLocaleLowerCase('de'),f=$('filter').value;let a=records.filter(r=>(f==='Alle Hotels'||r.category==='Hotel')&&[r.name,r.location,r.notes,...Object.values(r.extra||{})].join(' ').toLocaleLowerCase('de').includes(q));const s=$('sort').value;if(zipMode)a.sort((x,y)=>(zipDistances[x.id]??Infinity)-(zipDistances[y.id]??Infinity));else a.sort((x,y)=>s==='name'?x.name.localeCompare(y.name,'de'):s==='price'?Number(x.price||0)-Number(y.price||0):s==='rating'?Number(y.rating)-Number(x.rating):s==='category'?x.category.localeCompare(y.category,'de'):String(y.created).localeCompare(String(x.created)));$('records').innerHTML=a.length?a.map(r=>`<article class="record"><div class="recordtop"><div><h3>${esc(r.name)}</h3><div class="muted">${esc(r.category)} · ${esc(r.location||'Kein Ort angegeben')}${zipMode?(Number.isFinite(zipDistances[r.id])?' · ca. '+zipDistances[r.id].toFixed(1).replace('.',',')+' km Luftlinie':' · Entfernung nicht ermittelbar'):''}</div></div><span class="tag">${r.rating?'★'.repeat(r.rating):'Keine Bewertung'}</span></div><div class="recordbottom" style="margin-top:12px"><b>${r.price!==''?money(r.price):'Kein Preis'}</b><span class="muted">${esc(r.created?.slice(0,10)||'')}</span></div>${Object.entries(r.extra||{}).filter(x=>x[1]!==''&&x[1]!==false&&x[1]!==0).map(([k,v])=>`<p class="muted">${esc(allExtra.find(f=>f[0]===k)?.[1]||k)}: ${typeof v==='boolean'?'Ja':(k==='internet'||k==='restaurantRating'?'★'.repeat(Number(v)):esc(v))}</p>`).join('')}${r.notes?`<p>${esc(r.notes)}</p>`:''}<div class="actions"><button data-edit="${esc(r.id)}">Bearbeiten</button><button class="danger" data-delete="${esc(r.id)}">Löschen</button></div></article>`).join(''):'<div class="panel muted">Keine passenden Einträge gefunden. Über „Erfassen“ kannst du einen neuen Datensatz anlegen.</div>';document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>edit(records.find(r=>r.id===b.dataset.edit)));document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('Datensatz löschen?')){records=records.filter(r=>r.id!==b.dataset.delete);saveDB();render()}});const sum=records.reduce((a,r)=>a+Number(r.price||0),0),rated=records.filter(r=>r.rating>0);$('count').textContent=records.length;$('cats').textContent=records.length+' Hotels';$('avg').textContent=rated.length?(rated.reduce((a,r)=>a+r.rating,0)/rated.length).toFixed(1)+' ★':'–';$('sum').textContent=money(sum)}
+function render(){const q=$('search').value.toLocaleLowerCase('de'),f=$('filter').value;let a=records.filter(r=>(f==='Alle Hotels'||r.category==='Hotel')&&[r.name,r.location,r.notes,...Object.values(r.extra||{})].join(' ').toLocaleLowerCase('de').includes(q));const s=$('sort').value;if(zipMode)a.sort((x,y)=>(zipDistances[x.id]??Infinity)-(zipDistances[y.id]??Infinity));else a.sort((x,y)=>s==='name'?x.name.localeCompare(y.name,'de'):s==='price'?Number(x.price||0)-Number(y.price||0):s==='rating'?Number(y.rating)-Number(x.rating):s==='category'?x.category.localeCompare(y.category,'de'):String(y.created).localeCompare(String(x.created)));$('records').innerHTML=a.length?a.map(r=>`<article class="record"><div class="recordtop"><div><h3>${esc(r.name)}</h3><div class="muted">${esc(r.category)} · ${esc(r.location||'Kein Ort angegeben')}${zipMode?(Number.isFinite(zipDistances[r.id])?' · ca. '+zipDistances[r.id].toFixed(1).replace('.',',')+' km Luftlinie':' · Entfernung nicht ermittelbar'):''}</div></div><span class="tag">${r.rating?'★'.repeat(r.rating):'Keine Bewertung'}</span></div><div class="recordbottom" style="margin-top:12px"><b>${r.price!==''?money(r.price):'Kein Preis'}</b><span class="muted">${esc(r.created?.slice(0,10)||'')}</span></div>${(()=>{const x=r.extra||{},amenities=[x.parking?'<span class="amenity-icon" title="Parkplatz" aria-label="Parkplatz">P</span>':'',x.garage?'<img class="amenity-icon parkhaus-image-icon" src="./icon-parkhaus.png" title="Parkhaus" alt="Parkhaus">'+(x.height?'<span class="garage-height" title="Einfahrtshöhe '+esc(x.height)+' m">'+esc(String(x.height).replace('.',','))+' m</span>':''):'',x.balcony?'<img class="amenity-icon garage-image-icon" src="./icon-balkon.png" title="Balkon" alt="Balkon">':'',x.bathroom?'<img class="amenity-icon garage-image-icon" src="./icon-dusche.png" title="Eigenes Bad" alt="Eigenes Bad">':'',x.netflix?'<span class="amenity-icon netflix-icon" title="Netflix" aria-label="Netflix">N</span>':''].filter(Boolean);return amenities.length?'<div class="amenity-icons" aria-label="Ausstattung">'+amenities.join('')+'</div>':''})()}${Object.entries(r.extra||{}).filter(x=>x[1]!==''&&x[1]!==false&&x[1]!==0).map(([k,v])=>`<p class="muted">${esc(allExtra.find(f=>f[0]===k)?.[1]||k)}: ${typeof v==='boolean'?'Ja':(k==='internet'||k==='restaurantRating'?(()=>{const raw=String(v??'').trim(),numeric=Number(raw),count=Number.isFinite(numeric)?Math.max(0,Math.min(5,Math.round(numeric))):(raw.match(/★/g)||[]).length||Math.max(0,Math.min(5,parseInt(raw,10)||0));return count?'★'.repeat(count):'Keine Bewertung'})():esc(v))}</p>`).join('')}${r.notes?`<p>${esc(r.notes)}</p>`:''}<div class="actions"><button data-edit="${esc(r.id)}">Bearbeiten</button><button class="danger" data-delete="${esc(r.id)}">Löschen</button></div></article>`).join(''):'<div class="panel muted">Keine passenden Einträge gefunden. Über „Erfassen“ kannst du einen neuen Datensatz anlegen.</div>';document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>edit(records.find(r=>r.id===b.dataset.edit)));document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('Datensatz löschen?')){records=records.filter(r=>r.id!==b.dataset.delete);saveDB();render()}});const priced=records.filter(r=>r.price!==''&&r.price!==null&&r.price!==undefined&&Number.isFinite(Number(r.price))),avgPrice=priced.length?priced.reduce((a,r)=>a+Number(r.price),0)/priced.length:null,rated=records.filter(r=>r.rating>0);$('count').textContent=records.length;$('cats').textContent=records.length+' Hotels';$('avg').textContent=rated.length?(rated.reduce((a,r)=>a+r.rating,0)/rated.length).toFixed(1)+' ★':'–';$('sum').textContent=avgPrice===null?'–':money(avgPrice)}
 $('search').oninput=render;$('filter').onchange=render;$('sort').onchange=render;
 function bar(label,n,max,detail){return `<div class="chartrow"><div class="chartlabel"><span>${label}</span><span>${detail}</span></div><div class="bar"><span style="width:${max?n/max*100:0}%"></span></div></div>`}
-function analysis(){const n=records.length,sum=records.reduce((a,r)=>a+Number(r.price||0),0);$('categoryBars').innerHTML=bar('Hotels',n,n,`${n} Hotels`);$('ratingBars').innerHTML=[5,4,3,2,1].map(k=>{const x=records.filter(r=>r.rating===k).length;return bar('★'.repeat(k),x,n,x+' Einträge')}).join('');$('analysisSum').textContent=money(sum);$('priceBars').innerHTML=bar('Hotelkosten',sum,sum,money(sum))}
+function analysis(){const n=records.length;$('categoryBars').innerHTML=bar('Hotels',n,n,`${n} Hotels`);$('ratingBars').innerHTML=[5,4,3,2,1].map(k=>{const x=records.filter(r=>r.rating===k).length;return bar('★'.repeat(k),x,n,x+' Einträge')}).join('')}
 const cols=['id','category','name','location','price','rating','notes','extra','created','updated'],cell=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
 function download(name,data,type){const u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
 $('export').onclick=()=>download('meine-datenbank.csv','\ufeff'+[cols,...records.map(r=>cols.map(c=>c==='extra'?JSON.stringify(r.extra||{}):r[c]))].map(row=>row.map(cell).join(';')).join('\r\n'),'text/csv;charset=utf-8');
@@ -291,8 +291,40 @@ $('googleHotelSearchBtn').onclick=()=>{
 };
 $('hotelLookup').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('hotelLookupBtn').click()}});
 
-function refreshStars(){[['internetStars','x_internet'],['restaurantStars','x_restaurantRating']].forEach(([boxId,inputId])=>{const box=$(boxId),input=$(inputId);if(!box||!input)return;const value=Number(input.value||0);box.innerHTML='';for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.textContent='★';b.className=i<=value?'selected':'';b.setAttribute('aria-label',i+' von 5 Sternen');b.onclick=()=>{input.value=String(i);refreshStars()};box.appendChild(b)}})}
-
+function refreshStars(){
+  [
+    ['hotelStars','rating','Hotelbewertung'],
+    ['internetStars','x_internet','WLAN-Bewertung'],
+    ['restaurantStars','x_restaurantRating','Restaurantbewertung']
+  ].forEach(([boxId,inputId,label])=>{
+    const box=$(boxId),input=$(inputId);
+    if(!box||!input)return;
+    const value=Math.max(0,Math.min(5,Number(input.value||0)));
+    box.innerHTML='';
+    box.setAttribute('role','radiogroup');
+    box.setAttribute('aria-label',label);
+    for(let i=1;i<=5;i++){
+      const b=document.createElement('button');
+      b.type='button';
+      b.textContent='★';
+      b.className=i<=value?'selected':'';
+      b.setAttribute('role','radio');
+      b.setAttribute('aria-checked',String(i===value));
+      b.setAttribute('aria-label',i+' von 5 Sternen');
+      b.addEventListener('click',function(event){
+        event.preventDefault();
+        event.stopPropagation();
+        input.value=String(i);
+        refreshStars();
+      });
+      box.appendChild(b);
+    }
+    const status=document.createElement('span');
+    status.className='star-rating-value';
+    status.textContent=value ? value+' von 5 Sternen' : 'Noch nicht bewertet';
+    box.appendChild(status);
+  });
+}
 refreshStars();
 
 /* Einzelne Hotelfenster wechseln in zufälligen Abständen ihr Licht.

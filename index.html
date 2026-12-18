@@ -30,7 +30,7 @@ label{display:block;font-size:12px;color:#667085;margin:0 0 5px}
 .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
 .hidden{display:none!important}.bar{height:9px;background:#edf0f4;border-radius:10px;overflow:hidden}.bar span{display:block;height:100%;background:#31856b}
 .chartrow{margin:12px 0}.chartlabel{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
-.notice{font-size:13px;color:#667085;line-height:1.5}.circle-choice{display:flex;align-items:center;gap:10px;min-height:42px}.circle-choice input{appearance:none;-webkit-appearance:none;width:25px;height:25px;min-width:25px;border:2px solid #98a2b3;border-radius:50%;padding:0;margin:0;cursor:pointer;background:#fff}.circle-choice input:checked{border-color:#1769d2;background:#1769d2;box-shadow:inset 0 0 0 5px #fff}.circle-choice label{margin:0;font-size:14px;cursor:pointer;color:#344054}.star-choice{display:flex;gap:5px;align-items:center;min-height:38px}.star-choice button{font-size:25px;line-height:1;padding:3px;border:0;background:transparent;color:#c5cbd3}.star-choice button.selected{color:#e5a000}.star-choice button:focus-visible{outline:2px solid #1769d2;border-radius:5px}.danger{color:#b42318}
+.notice{font-size:13px;color:#667085;line-height:1.5}.circle-choice{display:flex;align-items:center;gap:10px;min-height:42px}.circle-choice input{appearance:none;-webkit-appearance:none;width:25px;height:25px;min-width:25px;border:2px solid #98a2b3;border-radius:50%;padding:0;margin:0;cursor:pointer;background:#fff}.circle-choice input:checked{border-color:#1769d2;background:#1769d2;box-shadow:inset 0 0 0 5px #fff}.circle-choice label{margin:0;font-size:14px;cursor:pointer;color:#344054}.star-choice{display:flex;gap:5px;align-items:center;min-height:38px}.star-choice button{font-size:25px;line-height:1;padding:3px;border:0;background:transparent;color:#c5cbd3}.star-choice button.selected{color:#e5a000}.star-choice button:focus-visible{outline:2px solid #1769d2;border-radius:5px}.star-choice .star-rating-value{font-size:13px;color:#596579;margin-left:8px;white-space:nowrap}.danger{color:#b42318}
 @media(max-width:700px){.wrap{padding:14px}.metrics{grid-template-columns:repeat(2,1fr)}.toolbar{flex-direction:column}.formgrid{grid-template-columns:1fr}header{align-items:flex-start}h1{font-size:22px}}
 .lookup-results{display:grid;gap:8px;margin-top:8px}.lookup-result{display:block;width:100%;text-align:left;padding:12px;border:1px solid #d8dee8;border-radius:10px;background:#fff;cursor:pointer}.lookup-result:hover{border-color:#2563eb;background:#f5f8ff}.lookup-result strong{display:block;margin-bottom:3px}
 body.landing #home{display:block}
@@ -805,6 +805,110 @@ body.landing .wrap { position:relative!important; }
   #hotel-scene-effects { height:clamp(150px,48vw,220px); }
 }
 
+
+/* Kleine Ausstattungszeichen direkt in der Hotelkarte */
+.amenity-icons { display:flex; align-items:center; gap:9px; margin:13px 0 5px; }
+.amenity-icon {
+  width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center;
+  border:1px solid rgba(61,190,255,.55); border-radius:10px;
+  background:linear-gradient(145deg,rgba(17,57,100,.9),rgba(5,22,49,.95));
+  color:#bcecff; font-size:20px; font-weight:800; line-height:1;
+  box-shadow:0 0 8px rgba(0,151,255,.13);
+}
+.netflix-icon { color:#ff5360; font-family:Arial,sans-serif; font-size:23px; }
+
+
+.garage-icon { font-size:25px; font-weight:700; color:#bcecff; }
+
+
+.garage-image-icon {
+  display:inline-flex; flex:0 0 34px;
+  box-sizing:border-box; object-fit:cover; padding:0;
+  width:34px; height:34px; border-radius:10px;
+  /* Das Parkhaus-Symbol bringt seinen eigenen Rahmen bereits mit. */
+  border:0; background:transparent; box-shadow:none;
+}
+
+.parkhaus-image-icon {
+  display:inline-flex; flex:0 0 34px;
+  box-sizing:border-box; object-fit:cover; padding:0;
+  width:34px; height:34px; border-radius:10px;
+  border:1px solid rgba(61,190,255,.55);
+  background:linear-gradient(145deg,rgba(17,57,100,.9),rgba(5,22,49,.95));
+  box-shadow:0 0 8px rgba(0,151,255,.13);
+}
+.garage-height {
+  position:relative; isolation:isolate;
+  width:30px; height:30px; flex:0 0 30px;
+  box-sizing:border-box; border-radius:50%;
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:0; overflow:hidden;
+  background:#fff; border:4px solid #e30613;
+  color:#171717; font-family:Arial,sans-serif;
+  font-size:8px; font-weight:900; line-height:1;
+  letter-spacing:-.35px; white-space:nowrap;
+  box-shadow:0 0 0 1px rgba(255,255,255,.8),0 0 5px rgba(255,35,45,.18);
+}
+.garage-height::before,
+.garage-height::after {
+  content:""; position:absolute; left:50%; transform:translateX(-50%);
+  width:11px; height:5px; background:#171717; z-index:-1;
+}
+.garage-height::before {
+  top:1px; clip-path:polygon(0 0,100% 0,50% 100%);
+}
+.garage-height::after {
+  bottom:1px; clip-path:polygon(50% 0,100% 100%,0 100%);
+}
+
+
+.star-choice { display:flex!important; flex-direction:row!important; align-items:center!important; gap:9px!important; min-height:46px!important; }
+.star-choice button.star-input {
+  display:inline-flex!important; align-items:center!important; justify-content:center!important;
+  width:38px!important; min-width:38px!important; height:42px!important; min-height:42px!important;
+  padding:0!important; margin:0!important; border:0!important; border-radius:6px!important;
+  background:transparent!important; color:#7188a6!important;
+  font-size:32px!important; line-height:1!important; box-shadow:none!important;
+  cursor:pointer!important; appearance:none!important; -webkit-appearance:none!important;
+}
+.star-choice button.star-input.selected { color:#ffc45c!important; text-shadow:0 0 10px rgba(255,190,70,.55)!important; }
+.star-choice button.star-input:focus-visible { outline:2px solid #00c8ff!important; }
+
+
+.star-choice button.star-input { pointer-events:auto!important; touch-action:manipulation!important; position:relative!important; z-index:5!important; cursor:pointer!important; }
+.star-choice { position:relative!important; z-index:4!important; pointer-events:auto!important; }
+
+.star-choice { display:flex; gap:9px; align-items:center; min-height:46px; }
+.star-choice button {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:38px; min-width:38px; height:42px; padding:0;
+  border:0; border-radius:6px; background:transparent;
+  color:#7188a6; font-size:32px; line-height:1;
+  cursor:pointer; touch-action:manipulation; pointer-events:auto;
+}
+.star-choice button.selected {
+  color:#ffc45c; text-shadow:0 0 10px rgba(255,190,70,.55);
+}
+
+.star-choice .star-fallback{display:inline-block;color:#ffc45c!important;font-size:27px;letter-spacing:3px;line-height:1;padding:3px 0}.star-choice button{font-size:27px!important;min-width:30px;cursor:pointer}
+/* MyBestHotels-Titel: optisch auf die Breite der Startseiten-Buttons abgestimmt */
+body.landing header h1#dbTitle{
+  display:block;
+  width:100%;
+  max-width:100%;
+  margin:0 auto;
+  text-align:center;
+  white-space:nowrap;
+  font-size:clamp(38px, 7.2vw, 68px);
+  line-height:1.12;
+  letter-spacing:-1.2px;
+}
+@media(max-width:700px){
+  body.landing header h1#dbTitle{
+    font-size:clamp(36px, 8.7vw, 58px);
+    letter-spacing:-1.3px;
+  }
+}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
 </head>
@@ -853,6 +957,7 @@ body.landing .wrap { position:relative!important; }
   <div class="field"><label>Telefonnummer</label><input id="x_phone" type="tel" placeholder="+49 …"></div>
  </div>
  <div class="field"><label for="price">Preis pro Nacht (€)</label><input id="price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="z. B. 89,00"></div>
+ <div class="field"><label>Hotelbewertung</label><div class="star-choice" id="hotelStars"><span class="star-fallback" aria-hidden="true">★★★★★</span></div></div>
  <h3>Parkmöglichkeiten</h3><div class="formgrid">
   <div class="field"><label>Parkplatz</label><div class="circle-choice"><input id="x_parking" type="checkbox"><label for="x_parking">Vorhanden</label></div></div>
   <div class="field"><label>Parkhaus</label><div class="circle-choice"><input id="x_garage" type="checkbox"><label for="x_garage">Vorhanden</label></div></div>
@@ -863,10 +968,10 @@ body.landing .wrap { position:relative!important; }
   <div class="field"><label>Balkon</label><div class="circle-choice"><input id="x_balcony" type="checkbox"><label for="x_balcony">Vorhanden</label></div></div>
   <div class="field"><label>Netflix</label><div class="circle-choice"><input id="x_netflix" type="checkbox"><label for="x_netflix">Vorhanden</label></div></div>
  </div>
- <h3>WLAN</h3><div class="field"><label>WLAN-Bewertung</label><div class="star-choice" id="internetStars" data-field="x_internet"></div><input id="x_internet" type="hidden" value="0"></div>
+ <h3>WLAN</h3><div class="field"><label>WLAN-Bewertung</label><div class="star-choice" id="internetStars"><span class="star-fallback" aria-hidden="true">★★★★★</span></div><input id="x_internet" type="hidden" value="0"></div>
  <h3>Restaurant</h3><div class="formgrid">
   <div class="field"><label>Restaurant vorhanden?</label><div class="circle-choice"><input id="x_restaurant" type="checkbox"><label for="x_restaurant">Vorhanden</label></div></div>
-  <div class="field"><label>Restaurant-Bewertung</label><div class="star-choice" id="restaurantStars" data-field="x_restaurantRating"></div><input id="x_restaurantRating" type="hidden" value="0"></div>
+  <div class="field"><label>Restaurant-Bewertung</label><div class="star-choice" id="restaurantStars"><span class="star-fallback" aria-hidden="true">★★★★★</span></div><input id="x_restaurantRating" type="hidden" value="0"></div>
  </div>
  <h3>Frühstück</h3><div class="field"><label>Frühstücksangebot</label><select id="x_breakfast"><option value="">Bitte auswählen</option><option>Enthalten</option><option>Zubuchbar</option><option>Kein Frühstück</option></select></div>
  <div class="field"><label>Notizen / Beschreibung</label><textarea id="notes" rows="3" placeholder="Weitere Informationen zum Hotel …"></textarea></div>
@@ -875,7 +980,7 @@ body.landing .wrap { position:relative!important; }
 <section id="analysis" style="margin-top:28px"><h2>Auswertung</h2>
  <div class="panel"><h3>Hotelübersicht</h3><div id="categoryBars"></div></div><br>
  <div class="panel"><h3>Bewertungsverteilung</h3><div id="ratingBars"></div></div><br>
- <div class="panel"><h3>Kosten nach Kategorie</h3><h2 id="analysisSum">0 €</h2><div id="priceBars"></div></div>
+
 </section>
 <section id="settings" class="panel" style="margin-top:28px">
  <h2 style="margin-top:0">Einstellungen</h2>
@@ -898,13 +1003,51 @@ body.landing .wrap { position:relative!important; }
  <div class="metric"><span>Einträge gesamt</span><strong id="count">0</strong></div>
  <div class="metric"><span>Kategorien belegt</span><strong id="cats">0/4</strong></div>
  <div class="metric"><span>Ø Bewertung</span><strong id="avg">–</strong></div>
- <div class="metric"><span>Preissumme</span><strong id="sum">0 €</strong></div>
+ <div class="metric"><span>Durchschnittspreis</span><strong id="sum">–</strong></div>
 </div>
 
 <nav aria-label="Seitennavigation"><button type="button" data-home>⌂ Startseite</button><button type="button" data-tab="overview">Hotelsuche</button><button type="button" data-tab="add">Hotel erfassen</button><button type="button" data-tab="analysis">Auswertung</button><button type="button" data-tab="settings">⚙ Einstellungen</button><button type="button" data-tab="data">Import / Export</button></nav>
 <p class="muted" style="text-align:center;margin-top:25px">MyBestHotels · Version 1.0</p>
 </main>
-<script src="renderer.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
+<script src="renderer.js"></script><script>
+(function(){
+  const groups=[
+    ['hotelStars','rating','Hotelbewertung'],
+    ['internetStars','x_internet','WLAN-Bewertung'],
+    ['restaurantStars','x_restaurantRating','Restaurantbewertung']
+  ];
+  function setup(){
+    groups.forEach(([boxId,inputId,label])=>{
+      const box=document.getElementById(boxId),input=document.getElementById(inputId);
+      if(!box||!input)return;
+      const current=Math.max(0,Math.min(5,Number(input.value||0)));
+      box.innerHTML='';
+      box.setAttribute('role','radiogroup');
+      box.setAttribute('aria-label',label);
+      for(let n=1;n<=5;n++){
+        const b=document.createElement('button');
+        b.type='button'; b.textContent='★';
+        b.style.cssText='font-size:29px;min-width:32px;padding:2px;border:0;background:transparent;cursor:pointer;color:'+(n<=current?'#ffc04d':'#9aa4b2');
+        b.setAttribute('aria-label',n+' von 5 Sternen');
+        b.addEventListener('click',()=>{
+          input.value=String(n);
+          [...box.querySelectorAll('button')].forEach((el,index)=>el.style.color=index<n?'#ffc04d':'#9aa4b2');
+          const status=box.querySelector('.star-rating-value');
+          if(status)status.textContent=n+' von 5 Sternen';
+        });
+        box.appendChild(b);
+      }
+      const status=document.createElement('span');
+      status.className='star-rating-value';
+      status.style.cssText='font-size:13px;color:#596579;margin-left:8px';
+      status.textContent=current?current+' von 5 Sternen':'Noch nicht bewertet';
+      box.appendChild(status);
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});
+  else setup();
+})();
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
 
 
 
